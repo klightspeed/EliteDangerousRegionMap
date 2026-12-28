@@ -43,6 +43,30 @@ It needs 2 crates:
 
 :warning: These crates are only needed for the CLI program. If you only need base functions given coordinates or id64, you can ignore this.
 
+### Go
+
+The functions are implemented in the `region_map.go` package. The package
+provides `FindRegion`, `FindRegionForBoxel`, and `FindRegionsForSystems`.
+
+The default build includes EDSM system-name resolution. To build a completely
+offline library without that API, use the module-specific `edrm_offline` build
+tag:
+
+```shell
+go build -tags edrm_offline .
+```
+
+In the offline build, `FindRegionsForSystems` is not available. The
+coordinate-based `FindRegion` and `FindRegionForBoxel` functions remain
+available and require no network access.
+
+The CLI program in `cmd/regionmap` always includes EDSM system-name
+resolution and can be run with:
+
+```shell
+go run ./cmd/regionmap "System Name"
+```
+
 # Background
 
 There are 42 regions in a 93 segment by 30 ring polar grid (as determined in the Frontier Forum thread [Determining the region of a system](https://forums.frontier.co.uk/threads/determining-the-region-of-a-system.537845/))
