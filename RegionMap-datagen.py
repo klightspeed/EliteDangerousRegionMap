@@ -126,3 +126,18 @@ with open('RegionMapData.cs', 'wt') as f:
     f.write('    }\n')
     f.write('}\n')
 
+with open('regionmap_data.go', 'wt') as f:
+    f.write('package regionmap\n')
+    f.write('\n')
+    f.write('var data = regionMapData{\n')
+    f.write('\tRegions: []string{\n')
+    for r in regions:
+        f.write('\t\t{0},\n'.format(json.dumps(r or "")))
+    f.write('\t},\n')
+    f.write('\tRegionMap: [][][]int{\n')
+    for row in lines:
+        tuples = ', '.join('{{{0}, {1}}}'.format(length, region) for length, region in row)
+        f.write('\t\t{{{0}}},\n'.format(tuples))
+    f.write('\t},\n')
+    f.write('}\n')
+

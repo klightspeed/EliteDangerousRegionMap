@@ -1,6 +1,8 @@
 package regionmap
 
-import "testing"
+import (
+	"testing"
+)
 
 func TestFindRegion(t *testing.T) {
 	tests := []struct {
