@@ -2,10 +2,12 @@ package regionmap
 
 import (
 	_ "embed"
-	"encoding/json"
-	"fmt"
 	"math"
 )
+
+//go:generate python3 RegionMap-datagen.py
+
+//go:generate gofmt -s -w regionmap_data.go
 
 const (
 	x0 = -49985.0
@@ -33,24 +35,6 @@ type System struct {
 	BoxelRegion *Region
 }
 
-type regionMapData struct {
-	Regions   []*string `json:"regions"`
-	RegionMap [][][]int `json:"regionmap"`
-}
-
-//go:embed RegionMapData.json
-var regionMapJSON []byte
-
-var data = loadRegionMapData()
-
-func loadRegionMapData() regionMapData {
-	var result regionMapData
-	if err := json.Unmarshal(regionMapJSON, &result); err != nil {
-		panic(fmt.Sprintf("regionmap: invalid embedded data: %v", err))
-	}
-	return result
-}
-
 // FindRegion determines the codex region at the supplied coordinates.
 func FindRegion(x, _ float64, z float64) *Region {
 	px := int(math.Floor((x - x0) * 83 / 4096))
@@ -73,13 +57,13 @@ func FindRegion(x, _ float64, z float64) *Region {
 		runStart += run[0]
 	}
 
-	if regionID <= 0 || regionID >= len(data.Regions) || data.Regions[regionID] == nil {
+	if regionID <= 0 || regionID >= len(data.Regions) || data.Regions[regionID] == "" {
 		return nil
 	}
 
 	return &Region{
 		ID:   regionID,
-		Name: *data.Regions[regionID],
+		Name: data.Regions[regionID],
 	}
 }
 
@@ -90,4 +74,9 @@ func FindRegionForBoxel(id64 uint64) (x, y, z float64) {
 	y = float64((((id64>>(17-massCode))&(0x1FFF>>massCode))<<massCode)*10) + y0
 	z = float64((((id64>>3)&(0x3FFF>>massCode))<<massCode)*10) + z0
 	return
+}
+
+type regionMapData struct {
+	Regions   []string  `json:"regions"`
+	RegionMap [][][]int `json:"regionmap"`
 }

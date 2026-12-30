@@ -94,5 +94,6 @@ The following files were generated from `RegionMap.png` using `RegionMap-datagen
 - `RegionMapData.json`
 - `RegionMapData.cs`
 - `region_map_data.rs`
+- `regionmap_data.go`
 
 These contains (length,region) tuples of the run-length encoded data, with the rows going from bottom (minimum Z) to top.

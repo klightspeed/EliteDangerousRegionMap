@@ -44,7 +44,7 @@ pub const REGIONS: &[&str] = &[
     "The Void"
 ];
 
-pub const REGION_MAP: &[&[(u32, u32)]] = &[
+pub const REGION_MAP: &[&[(i32, i32)]] = &[
     &[(2048, 0)],
     &[(2048, 0)],
     &[(2048, 0)],
